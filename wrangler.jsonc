@@ -19,7 +19,7 @@
   // 路由
   "routes": [
     {
-      "pattern": "a.example.com",       // 自定义域名/路由
+      "pattern": "sss.qingming.qzz.io",       // 自定义域名/路由
       "custom_domain": true             // 是否为域名
     }
   ],
