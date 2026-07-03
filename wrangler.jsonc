@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",  // 结构规范文件
-  "name": "my-worker",                          // 项目名
+  "name": "withered-violet-20d6",                          // 项目名
   "base_dir": "./",                             // 项目根目录
   "main": "src/index.ts",                       // 入口文件
   "compatibility_date": "2026-06-28",           // 兼容日期
