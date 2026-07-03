@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Hello, HTML World!</h1>
+    <p>Click the button to get a response from the API: /api/hello</p>
+    <button id="api-button">Get API Response</button>
+    <p id="api-response"></p>
+    <p>Click the button to get a response from the API: /env</p>
+    <button id="env-button">Get Env Response</button>
+    <p id="env-response"></p>
+
+    <script>
+        document.getElementById('env-button').addEventListener('click', async () => {
+            const response = await fetch('/env');
+            document.getElementById('env-response').textContent = await response.text();
+        });
+        document.getElementById('api-button').addEventListener('click', async () => {
+            const response = await fetch('/api/hello');
+            document.getElementById('api-response').textContent = await response.text();
+        });
+    </script>
+</body>
+
+</html>

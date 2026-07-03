@@ -1,0 +1,61 @@
+{
+  "compilerOptions": {
+    // 源文件根目录
+    "rootDir": "./src",
+    // 输出目录
+    "outDir": "./dist-ts",
+    
+    // 语法规范
+    "target": "es2022",
+    // 导入导出规范
+    "module": "esnext",
+    // 运行环境全局可用变量和方法规范
+    "lib": ["ES2022"],
+    // 模块解析策略
+    "moduleResolution": "bundler",
+    // 类型定义文件
+    "types": ["@cloudflare/workers-types"],
+
+    // "sourceMap": true,
+    // "declaration": true,
+    // "declarationMap": true,
+
+    // Stricter Typechecking Options
+    // 数组索引越界访问时, 会报错
+    "noUncheckedIndexedAccess": true,
+    // 明确可选属性类型
+    "exactOptionalPropertyTypes": true,
+
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    // 明确导入的类型和模块
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    // 禁用不存在的副作用(不带from的导入)导入，如：import "./style.css";
+    "noUncheckedSideEffectImports": true,
+    // 强制视为一个模块，解决全局脚本间命名冲突
+    "moduleDetection": "force",
+    // 跳过第三方库类型检查
+    "skipLibCheck": true,
+
+    // 允许编译js文件
+    "allowJs": true,
+    // 强制文件名大小写一致
+    "forceConsistentCasingInFileNames": true,
+    // 禁止函数漏掉 return，导致隐式返回 undefined
+    // "noImplicitReturns": true,
+    // 显式重写
+    // "noImplicitOverride": true,
+    // 禁止未使用的局部变量
+    // "noUnusedLocals": true,
+    // 禁止未使用的参数
+    // "noUnusedParameters": true,
+    // 禁止 switch case 命中后没有 break 或 return，顺延执行下一个 case
+    // "noFallthroughCasesInSwitch": true,
+    // 禁止通过索引访问未定义的属性，强制[]访问
+    // "noPropertyAccessFromIndexSignature": true,
+  },
+  "include": ["src/**/*"],
+  "exclude": ["dist", "dist-ts", "node_modules"]
+}

@@ -1,0 +1,21 @@
+# 环境变量文件
+.env
+
+// node包锁文件
+package-lock.json
+# node包文件目录
+node_modules/
+# idea文件目录
+.idea/
+# vscode文件目录
+.vscode/
+
+# 项目输出文件目录
+dist/
+build/
+
+# wrangler输出文件目录
+.wrangler/
+# edgeone输出文件目录
+.edgeone/
+

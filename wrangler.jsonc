@@ -1,0 +1,91 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",  // 结构规范文件
+  "name": "my-worker",                          // 项目名
+  "base_dir": "./",                             // 项目根目录
+  "main": "src/index.ts",                       // 入口文件
+  "compatibility_date": "2026-06-28",           // 兼容日期
+  "compatibility_flags": [ "nodejs_compat" ],   // 兼容标志
+  "workers_dev": false,                         // 是否使用workers.dev域名
+  "keep_vars": true,                            // 是否保留远端环境变量不被本地覆盖
+  "minify": true,                               // 上传前是否压缩代码
+
+  // 自定义构建命令
+  "build": {
+    "command": "",                 // 构建命令
+    // "cwd": "<build_cwd>",                       // 构建工作目录
+    // "watch_dir": "<build_watch_dir>"            // 监听目录, 监听该目录下的文件变化, 当有文件变化时, 会自动重新构建
+  },
+
+  // 路由
+  "routes": [
+    {
+      "pattern": "a.example.com",       // 自定义域名/路由
+      "custom_domain": true             // 是否为域名
+    }
+  ],
+
+  // 静态资产
+  "assets": {
+    "directory": "./public",            // 静态资产目录
+    "binding": "ASSETS",                // 在代码中引用的变量名, 用于访问静态资产目录
+    // "run_worker_first": true            // 在静态文件和路由冲突时, 先执行路由
+  },
+
+  // // 环境变量
+  // "vars": {
+  //   "API_HOST": "example.com",          // 文本类型
+  //   "API_ACCOUNT_ID": "example_user",   // 文本类型
+  //   "SERVICE_X_DATA": {                 // JSON类型
+  //     "URL": "service-x-api.dev.example",
+  //     "MY_ID": 123
+  //   }
+  // },
+
+  // // 机密变量
+  // "secrets": {
+  //   "required": ["API_KEY", "DB_PASSWORD"]
+  // },
+
+  // // 账户全局机密变量
+  // "secrets_store_secrets": [
+  //   {
+  //     "binding": "<BINDING_VARIABLE>",
+  //     "store_id": "<STORE_ID>",
+  //     "secret_name": "<MY_SECRET_NAME>"
+  //   }
+  // ],
+
+  // // KV命名空间
+  // "kv_namespaces": [
+  //   {
+  //     "binding": "<MY_NAMESPACE>",      // 代码内变量名
+  //     "id": "<KV_ID>"                   // KV命名空间ID
+  //   }
+  // ],
+
+  // // D1数据库
+  // "d1_databases": [
+  //   {
+  //     "binding": "<BINDING_NAME>",
+  //     "database_name": "<DATABASE_NAME>"
+  //   }
+  // ],
+
+  // // R2存储桶
+  // "r2_buckets": [
+  //   {
+  //     "binding": "<BINDING_NAME>",
+  //     "bucket_name": "<BUCKET_NAME>"
+  //   }
+  // ],
+
+  // // 耐用对象
+  // "durable_objects": {
+  //   "bindings": [
+  //     {
+  //       "name": "<BINDING_NAME>",
+  //       "class_name": "<CLASS_NAME>"
+  //     }
+  //   ]
+  // }
+}
